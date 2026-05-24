@@ -1,0 +1,24 @@
+import requests
+from bs4 import BeautifulSoup
+
+# 目标网址
+url = "https://example.com"
+
+# 伪装浏览器
+headers = {
+    "User-Agent": "Mozilla/5.0"
+}
+
+# 请求网页
+response = requests.get(url, headers=headers)
+
+# 设置编码
+response.encoding = response.apparent_encoding
+
+# 解析HTML
+soup = BeautifulSoup(response.text, "html.parser")
+
+# 获取网页标题
+title = soup.title.text
+
+print("网页标题：", title)
